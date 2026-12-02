@@ -14,7 +14,17 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/game/[id]/[level]">): Promise<Metadata> {
   const { id, level } = await params;
   const game = getGame(id);
-  return { title: game ? `${game.name} · Level ${level}` : "Play" };
+  if (!game) return { title: "Play" };
+  const n = Number(level);
+  // The rule being played: the last world that starts at or before this level.
+  const world = [...game.concepts].reverse().find((c) => c.level <= n) ?? game.concepts[0];
+  return {
+    title: `${game.name} · Level ${level}`,
+    description: world ? `${game.name} level ${level}: ${world.title}. ${world.text}` : game.tagline,
+    // Hundreds of near-identical level screens: keep them out of search results, but let
+    // crawlers follow their links back to the game pages, which are indexed.
+    robots: { index: false, follow: true },
+  };
 }
 
 export default async function PlayPage({ params }: PageProps<"/game/[id]/[level]">) {

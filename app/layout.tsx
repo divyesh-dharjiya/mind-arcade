@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Fredoka, Geist, Geist_Mono } from "next/font/google";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -17,23 +18,38 @@ const fredoka = Fredoka({
   subsets: ["latin"],
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL
-  ?? (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000");
-
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
-  applicationName: "Mind Arcade",
+  metadataBase: new URL(SITE_URL),
+  applicationName: SITE_NAME,
   title: {
-    default: "Mind Arcade — brain games with levels",
-    template: "%s · Mind Arcade",
+    default: SITE_TITLE,
+    template: `%s · ${SITE_NAME}`,
   },
+  description: SITE_DESCRIPTION,
+  keywords: [
+    "brain games",
+    "puzzle games",
+    "free online games",
+    "logic puzzles",
+    "memory games",
+    "sudoku",
+    "match 3",
+    "color sort",
+    "brick breaker",
+    "slide puzzle",
+  ],
+  category: "games",
+  // Canonical and og:url are set per page (app/page.tsx, game/[id]); a value here would leak
+  // into every nested route through the metadata merge.
+  openGraph: { type: "website", siteName: SITE_NAME, locale: "en_US", title: SITE_TITLE, description: SITE_DESCRIPTION },
+  twitter: { card: "summary_large_image", title: SITE_TITLE, description: SITE_DESCRIPTION },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large" } },
   appleWebApp: {
     capable: true,
-    title: "Mind Arcade",
+    title: SITE_NAME,
     statusBarStyle: "black-translucent",
   },
-  description:
-    "Eight brain-training puzzle games — Arrow Escape, Brick Breaker, Light Flip, Slide Puzzle, Memory Match, Pattern Recall, Color Sort and Pipe Connect — each with levels that introduce new concepts.",
+  formatDetection: { telephone: false, email: false, address: false },
 };
 
 export const viewport: Viewport = {

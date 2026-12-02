@@ -95,7 +95,8 @@ export default function LevelMap({ gameId }: { gameId: GameId }) {
             <div className="relative">
               <GameArt game={game} className="block aspect-[200/90] w-full" />
               <div className="absolute inset-0 bg-gradient-to-t from-[#060818] via-[#060818]/30 to-transparent" />
-              <div className="absolute inset-x-0 bottom-0 p-5">
+              {/* Phones: the title sits under the art (overlaid, it would cover the whole picture). */}
+              <div className="relative -mt-8 px-5 pb-1 sm:absolute sm:inset-x-0 sm:bottom-0 sm:mt-0 sm:p-5">
                 <span className="rounded-full bg-black/35 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-white/80 backdrop-blur">
                   {game.category}
                 </span>
